@@ -30,7 +30,7 @@
 <body>
 
 <h1>Grinblox — Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
-<p class="meta">Son güncelleme: 29 Kasım 2026 · Uygulamanın eski adı: CoSquare</p>
+<p class="meta">Son güncelleme: 30 Kasım 2026 · Uygulamanın eski adı: CoSquare</p>
 
 <p>Grinblox: Cube Puzzle (“Uygulama”, eski adı CoSquare), tek oyunculu bir eşleştirme bulmacası oyunudur. Bu belge, Uygulamayı
 kullanırken hangi verilerin işlendiğini, neden işlendiğini ve haklarınızı açıklar.
@@ -68,6 +68,17 @@ cihaz modeli, işletim sistemi sürümü, çökme anındaki oyun durumu (bölüm
 <h3>Firebase Remote Config</h3>
 <p>Fiyat, ödül ve can ayarları gibi oyun değerleri uzaktan güncellenebilir. Bunun için cihaz,
 Google sunucularından ayar dosyası indirir; kişisel veri gönderilmez.</p>
+<h3 id="davet">Arkadaşını davet et (Firebase Authentication ve Cloud Firestore)</h3>
+<p>Davet bağlantısı paylaşırsanız ya da Uygulamayı bir arkadaşınızın davet bağlantısıyla kurarsanız, ödülleri
+verebilmek için Firebase Authentication size <strong>anonim</strong> bir kimlik oluşturur (ad, e-posta istenmez) ve
+Cloud Firestore’da şu bilgiler saklanır: davet edenin oyuncu kimliği, davet edilenin oyuncu kimliği, davet edilenin
+10. bölümü bitirip bitirmediği ve kayıt zamanı. Davet eden yalnızca hedefe ulaşan arkadaş <strong>sayısını</strong>
+görür. Kurulumun hangi bağlantıdan geldiği Google Play Install Referrer ile cihazda okunur. Veriler Google
+Cloud’un Avrupa (eur3) bölgesinde tutulur ve veri silme talebinizle silinir.</p>
+<h3 id="bulut-kaydi">Bulut kaydı (Google Play Oyunlar)</h3>
+<p>Google Play Oyunlar ile giriş yaptıysanız oyun ilerlemeniz (bölümler, altın, yardımlar, Dolap ve ayarlar)
+Google hesabınızdaki “Kayıtlı oyunlar” alanına yedeklenir; telefon değiştirince geri yükleyebilirsiniz. Bu
+yedeği Google saklar; biz göremeyiz. Google Play Oyunlar ayarlarından silebilirsiniz.</p>
 
 <h2>3. Reklamlar (Google AdMob)</h2>
 <p>Uygulama, Google AdMob aracılığıyla yalnız sizin isteğinizle başlayan ödüllü reklamlar gösterir. AdMob reklamları sunmak ve ölçmek için
@@ -90,6 +101,9 @@ geri alınabilir. Google Play gizlilik politikası: <a href="https://policies.go
 <p>İzin verirseniz Uygulama, canlarınız dolduğunda veya günlük ödül hazır olduğunda cihaz üzerinde
 oluşturulan hatırlatma bildirimleri gösterir. Bildirimler cihazda planlanır; bunun için veri
 gönderilmez. İzni istediğiniz zaman Uygulama ayarlarından veya Android ayarlarından kapatabilirsiniz.</p>
+<p>Hatırlatmaları açtıysanız Uygulama, etkinlik ve yenilik duyuruları alabilmeniz için Firebase Cloud Messaging’e
+kaydolur: cihazınıza özel bir bildirim anahtarı ve Uygulamanın dili işlenir. Hatırlatmaları kapattığınızda bu
+anahtar silinir ve duyuru gönderilmez.</p>
 
 <h2>6. İzinler</h2>
 <p>Uygulama konum, kişiler, kamera, mikrofon veya dosya erişimi istemez. Kullandığı izinler:
@@ -130,10 +144,10 @@ telefonunuzun Ayarlar &gt; Google &gt; Yedekleme bölümünden silebilirsiniz.</
 
 <h2>11. Kullandığımız üçüncü taraf hizmetler</h2>
 <ul>
-  <li>Google Firebase (Analytics, Crashlytics, Remote Config) — <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
+  <li>Google Firebase (Analytics, Crashlytics, Remote Config, Cloud Messaging, Authentication, Cloud Firestore) — <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
   <li>Google AdMob — <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
   <li>Google Play Faturalandırma — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-  <li>Google Play Games (sıralama tabloları ve başarımlar) — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+  <li>Google Play Games (sıralama tabloları, başarımlar ve bulut kaydı) — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
 </ul>
 <p>Uygulamada sohbet yoktur. Google Play Games’e giriş yaparsanız puanlarınız ve başarımlarınız Play Games
 hesabınıza kaydedilir; sıralama tablolarında Play Games <strong>oyuncu adınız ve profil fotoğrafınız</strong>
@@ -161,7 +175,7 @@ değişiklikleri Uygulama içinde de duyururuz.</p>
 <hr>
 
 <h1>Grinblox — Privacy Policy</h1>
-<p class="meta">Last updated: 29 November 2026 · The App was formerly called CoSquare</p>
+<p class="meta">Last updated: 30 November 2026 · The App was formerly called CoSquare</p>
 
 <p>Grinblox: Cube Puzzle (“the App”, formerly CoSquare) is a single-player match puzzle game. This document explains what data is
 processed when you use it, why, and your rights. The App has no accounts and does not ask for your
@@ -193,6 +207,15 @@ and the advertising ID. This data is not used to identify you.</p>
 device model, OS version, game state, player ID).</p>
 <p><strong>Firebase Remote Config</strong> downloads game settings (prices, rewards, lives) from Google
 servers; no personal data is sent.</p>
+<p id="invite"><strong>Invite a friend (Firebase Authentication and Cloud Firestore).</strong> If you share an invite link or
+install the App from a friend’s invite link, Firebase Authentication creates an <strong>anonymous</strong> ID for you (no name
+or email) so rewards can be given, and Cloud Firestore stores: the inviter’s player ID, the invited player’s player ID,
+whether the invited player has completed level 10, and the time. The inviter only sees the <strong>number</strong> of friends
+who reached the goal. Which link the install came from is read on the device with Google Play Install Referrer. Data is
+stored in Google Cloud’s Europe (eur3) region and deleted on your deletion request.</p>
+<p id="cloud-save"><strong>Cloud save (Google Play Games).</strong> If you sign in to Google Play Games, your game progress
+(levels, gold, boosters, Wardrobe and settings) is backed up to “Saved games” in your Google account so you can restore it
+on a new phone. Google stores this backup; we cannot see it. You can delete it in your Google Play Games settings.</p>
 
 <h2>3. Advertising (Google AdMob)</h2>
 <p>The App shows ads via Google AdMob, only as rewarded ads you choose to watch. AdMob may process the advertising ID, device information, approximate
@@ -209,6 +232,9 @@ with “Restore purchases” in the App.</p>
 <h2>5. Notifications</h2>
 <p>If you allow it, the App shows reminder notifications created on your device (e.g. lives refilled, daily
 reward ready). No data is sent for this. You can turn notifications off in the App or in Android settings.</p>
+<p>If reminders are on, the App registers with Firebase Cloud Messaging so you can receive event and news announcements:
+a device-specific notification token and the App’s language are processed. Turning reminders off deletes the token and
+no announcements are sent.</p>
 
 <h2>6. Permissions</h2>
 <p>The App does not request location, contacts, camera, microphone or file access. It uses: internet and network
@@ -234,10 +260,10 @@ account from your phone’s Settings &gt; Google &gt; Backup.</p>
 
 <h2>10. Third-party services</h2>
 <ul>
-  <li>Google Firebase (Analytics, Crashlytics, Remote Config) — <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
+  <li>Google Firebase (Analytics, Crashlytics, Remote Config, Cloud Messaging, Authentication, Cloud Firestore) — <a href="https://firebase.google.com/support/privacy">firebase.google.com/support/privacy</a></li>
   <li>Google AdMob — <a href="https://policies.google.com/technologies/ads">policies.google.com/technologies/ads</a></li>
   <li>Google Play Billing — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
-  <li>Google Play Games (leaderboards and achievements) — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+  <li>Google Play Games (leaderboards, achievements and cloud save) — <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
 </ul>
 <p>The App has no chat. If you sign in to Google Play Games, your scores and achievements are saved to your Play Games
 account, and your Play Games <strong>player name and profile picture</strong> are visible to other players on leaderboards.
